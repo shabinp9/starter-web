@@ -1,106 +1,514 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]-->
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title></title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-
-        <link rel="stylesheet" href="css/bootstrap.min.css">
-        <style>
-            body {
-                padding-top: 50px;
-                padding-bottom: 20px;
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikah Invitation | Riza Ummer & Mohammed Hijas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Great Vibes, Amiri (Arabic), and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        arabic: ['"Amiri"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FCFBF9',
+                        parchment: '#F5F2EB',
+                        charcoal: '#141414',
+                        ink: '#222222',
+                        champagne: '#B89B5E',
+                        champagneLight: '#DFD2B5',
+                    }
+                }
             }
-        </style>
-        <link rel="stylesheet" href="css/bootstrap-theme.min.css">
-        <link rel="stylesheet" href="css/main.css">
+        }
+    </script>
 
-        <script src="js/vendor/modernizr-2.6.2-respond-1.1.0.min.js"></script>
-    </head>
-    <body>
-        <!--[if lt IE 7]>
-            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-    <div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" href="#">Project name</a>
+    <style>
+        /* Custom subtle animations and print/frame refinements */
+        body {
+            background-color: #111111;
+            background-image: radial-gradient(circle at 50% 0%, #242424 0%, #0d0d0d 100%);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.25s; }
+        .delay-300 { animation-delay: 0.4s; }
+        .delay-400 { animation-delay: 0.55s; }
+        .delay-500 { animation-delay: 0.7s; }
+
+        /* Classic double-line invitation border */
+        .invitation-frame {
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Subtle shimmer hover for primary buttons */
+        .btn-classic {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-classic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(20, 20, 20, 0.25);
+        }
+        .btn-classic:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-6 px-3 sm:py-12 sm:px-6 text-ink selection:bg-champagne selection:text-white">
+
+    <!-- Main Invitation Card Container (Classic Black Outer Frame + Ivory Card) -->
+    <main class="w-full max-w-2xl bg-charcoal p-3 sm:p-6 md:p-8 rounded-2xl invitation-frame relative overflow-hidden">
+        
+        <!-- Inner Crisp Ivory Card -->
+        <div class="bg-ivory rounded-xl px-5 py-8 sm:px-10 sm:py-12 md:px-14 md:py-14 relative border border-stone-200 overflow-hidden">
+            
+            <!-- Subtle Inner Decorative Hairline Border -->
+            <div class="absolute inset-2.5 sm:inset-4 border border-stone-300/70 rounded-lg pointer-events-none"></div>
+
+            <!-- Corner Minimalist Botanical/Geometric SVG Ornaments -->
+            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-champagne/40 absolute top-3 left-3 sm:top-5 sm:left-5 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 40V12C4 7.58172 7.58172 4 12 4H40" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-champagne/40 absolute bottom-3 left-3 sm:bottom-5 sm:left-5 -rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 40V12C4 7.58172 7.58172 4 12 4H40" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-10 h-10 sm:w-12 sm:h-12 text-champagne/40 absolute bottom-3 right-3 sm:bottom-5 sm:right-5 rotate-180 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 40V12C4 7.58172 7.58172 4 12 4H40" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+            </svg>
+
+            <!-- Top Section: Hosts & Vertical Date Stamp (Inspired by Original Card) -->
+            <header class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-2 pt-2 animate-fade-up">
+                <!-- Left/Center Host Details -->
+                <div class="text-center sm:text-center flex-1 sm:pl-10">
+                    <p class="font-serif font-bold text-base sm:text-lg md:text-xl tracking-wider text-charcoal uppercase leading-snug">
+                        MR. UMMER P.V &amp; MRS. RASEENA UMMER
+                    </p>
+                    <p class="font-serif font-medium text-sm sm:text-base text-stone-700 mt-1">
+                        Puliyath Valappil (H), Trithala, Palakkad
+                    </p>
+                </div>
+
+                <!-- Vertical Date Stamp on Top Right (03 / 01 / 27) matching the original card's signature layout -->
+                <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0 border-y sm:border-y-0 sm:border-l border-stone-300 py-1 px-4 sm:py-0 sm:px-3 text-charcoal font-serif font-semibold text-lg sm:text-2xl leading-tight select-none" aria-label="Date 03 01 27">
+                    <span>03</span>
+                    <span class="sm:hidden text-champagne">•</span>
+                    <span>01</span>
+                    <span class="sm:hidden text-champagne">•</span>
+                    <span>27</span>
+                </div>
+            </header>
+
+            <!-- Cordial Invitation Line -->
+            <section class="relative z-10 text-center mt-6 sm:mt-8 animate-fade-up delay-100">
+                <p class="font-serif text-sm sm:text-base md:text-[17px] text-stone-800 leading-relaxed max-w-md mx-auto">
+                    We Cordially Invite You To Grace The Auspicious Occasion<br class="hidden sm:inline">
+                    Of The Nikah Of Our Children And Share In Our Joy
+                </p>
+
+                <!-- Formal Heading -->
+                <div class="mt-6 sm:mt-7 flex items-center justify-center gap-3">
+                    <span class="h-px w-8 sm:w-12 bg-champagne/60"></span>
+                    <h1 class="font-serif text-xs sm:text-sm md:text-base tracking-[0.28em] text-charcoal font-semibold uppercase">
+                        THE WEDDING OF
+                    </h1>
+                    <span class="h-px w-8 sm:w-12 bg-champagne/60"></span>
+                </div>
+            </section>
+
+            <!-- Couple's Calligraphic Names with Subtle Monogram Watermark -->
+            <section class="relative z-10 text-center my-6 sm:my-8 py-3 animate-fade-up delay-200">
+                <!-- Watermark Monogram "R H" behind the names -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                    <span class="font-script text-[125px] sm:text-[165px] md:text-[185px] text-stone-200/75 tracking-widest transform -rotate-3">
+                        R&amp;H
+                    </span>
+                </div>
+
+                <!-- Bride & Groom Names -->
+                <div class="relative z-10 space-y-1 sm:space-y-2">
+                    <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-charcoal font-normal tracking-wide drop-shadow-[0_1px_1px_rgba(0,0,0,0.06)]">
+                        Riza Ummer
+                    </h2>
+                    <div class="font-serif text-2xl sm:text-3xl text-champagne italic font-medium">
+                        &amp;
+                    </div>
+                    <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-charcoal font-normal tracking-wide drop-shadow-[0_1px_1px_rgba(0,0,0,0.06)]">
+                        Mohammed Hijas
+                    </h2>
+                </div>
+            </section>
+
+            <!-- Groom's Parents Details -->
+            <section class="relative z-10 text-center mt-2 mb-8 sm:mb-10 animate-fade-up delay-300">
+                <p class="font-serif font-semibold text-xs sm:text-sm md:text-base tracking-wide text-charcoal uppercase">
+                    S/O MR. K.V ABDUL KADER &amp; MRS. SAJANA KADER
+                </p>
+                <p class="font-serif font-medium text-sm sm:text-base text-stone-700 mt-1">
+                    Karuppam Veettil (H), Blangad (PO), Poonthiruthi
+                </p>
+            </section>
+
+            <!-- Three-Column Event Highlights Grid (Date | Time | Venue) -->
+            <section class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-3 py-6 px-3 sm:px-4 bg-parchment/80 border-y border-stone-300/80 rounded-xl text-center animate-fade-up delay-300">
+                
+                <!-- Column 1: Date -->
+                <div class="flex flex-col items-center justify-start sm:border-r border-stone-300/80 pb-4 sm:pb-0 border-b sm:border-b-0">
+                    <!-- Calendar Icon -->
+                    <div class="w-10 h-10 rounded-full bg-white border border-stone-200 shadow-xs flex items-center justify-center mb-2.5 text-charcoal">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <p class="font-serif font-bold text-base sm:text-lg tracking-widest text-charcoal">
+                        JAN | 03
+                    </p>
+                    <p class="font-serif font-semibold text-sm sm:text-base tracking-[0.2em] text-stone-700 mt-0.5">
+                        2027
+                    </p>
+                </div>
+
+                <!-- Column 2: Time & Ceremony -->
+                <div class="flex flex-col items-center justify-start sm:border-r border-stone-300/80 pb-4 sm:pb-0 border-b sm:border-b-0">
+                    <!-- Clock Icon -->
+                    <div class="w-10 h-10 rounded-full bg-white border border-stone-200 shadow-xs flex items-center justify-center mb-2.5 text-charcoal">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <circle cx="12" cy="13" r="8"></circle>
+                            <path d="M12 9v4l2.5 1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M5 3L2 6M22 6l-3-3" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <p class="font-serif font-bold text-base sm:text-lg tracking-wider text-charcoal uppercase">
+                        NIKAH
+                    </p>
+                    <p class="font-serif font-semibold text-sm sm:text-base text-stone-700 mt-0.5">
+                        @ 11:30 AM
+                    </p>
+                </div>
+
+                <!-- Column 3: Venue -->
+                <div class="flex flex-col items-center justify-start">
+                    <!-- Location Pin Icon -->
+                    <div class="w-10 h-10 rounded-full bg-white border border-stone-200 shadow-xs flex items-center justify-center mb-2.5 text-charcoal">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <p class="font-serif font-bold text-sm sm:text-base tracking-wide text-charcoal uppercase leading-tight">
+                        GAMEO CONVENTION CENTRE
+                    </p>
+                    <p class="font-serif font-semibold text-xs sm:text-sm tracking-wider text-stone-700 uppercase mt-0.5">
+                        VAVANOOR
+                    </p>
+                    <p class="font-sans text-[11px] text-stone-500 mt-0.5">
+                        SH 39, Vavanoor, Kerala 679533
+                    </p>
+                </div>
+            </section>
+
+            <!-- Interactive Action Buttons (Venue Map + Add to Calendar + Share) -->
+            <section class="relative z-10 mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 animate-fade-up delay-400">
+                <!-- Primary Venue Location Link Button -->
+                <a href="https://www.google.com/maps/search/?api=1&query=Gameo+Convention+Centre+Vavanoor+Kerala+679533&query_place_id=ChIJ15AJPKbHpzsRi2NQ6AZPdv8"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-classic flex items-center justify-center gap-2.5 bg-charcoal hover:bg-stone-800 text-white font-sans text-xs sm:text-sm font-medium tracking-wide py-3.5 px-5 rounded-xl shadow-sm cursor-pointer">
+                    <svg class="w-4 h-4 text-champagneLight shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>View Venue on Google Maps</span>
+                </a>
+
+                <!-- Interactive Add to Calendar Button -->
+                <div class="relative flex-1 sm:flex-initial">
+                    <button id="calendarBtn"
+                            type="button"
+                            class="btn-classic w-full flex items-center justify-center gap-2 bg-white hover:bg-parchment text-charcoal border border-stone-300 font-sans text-xs sm:text-sm font-medium tracking-wide py-3.5 px-5 rounded-xl shadow-xs cursor-pointer">
+                        <svg class="w-4 h-4 text-champagne shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                            <line x1="12" y1="14" x2="12" y2="18"></line>
+                            <line x1="10" y1="16" x2="14" y2="16"></line>
+                        </svg>
+                        <span>Add to Calendar</span>
+                    </button>
+
+                    <!-- Calendar Options Popover -->
+                    <div id="calendarMenu" class="hidden absolute left-0 right-0 sm:left-auto sm:right-0 mt-2 w-full sm:w-56 bg-white border border-stone-200 rounded-xl shadow-xl py-1.5 z-30 text-left">
+                        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Nikah+of+Riza+Ummer+%26+Mohammed+Hijas&dates=20270103T060000Z/20270103T090000Z&details=We+Cordially+Invite+You+To+Grace+The+Auspicious+Occasion+Of+The+Nikah+Of+Riza+Ummer+%26+Mohammed+Hijas.&location=Gameo+Convention+Centre,+SH+39,+Vavanoor,+Kerala+679533"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="flex items-center gap-2.5 px-4 py-2.5 text-xs sm:text-sm font-sans text-stone-700 hover:bg-parchment hover:text-charcoal transition-colors">
+                            <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                            Google Calendar
+                        </a>
+                        <button id="downloadIcsBtn"
+                                type="button"
+                                class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs sm:text-sm font-sans text-stone-700 hover:bg-parchment hover:text-charcoal transition-colors text-left cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-charcoal"></span>
+                            Apple / Outlook (.ics)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Countdown Timer Section -->
+            <section class="relative z-10 mt-7 pt-5 border-t border-stone-200/80 text-center animate-fade-up delay-400">
+                <p class="font-serif italic text-xs sm:text-sm text-stone-500 tracking-wider mb-3">
+                    Counting down to our special day
+                </p>
+                <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
+                    <div class="bg-white border border-stone-200/90 rounded-xl py-2.5 px-1 shadow-2xs">
+                        <span id="cd-days" class="block font-serif font-bold text-xl sm:text-2xl text-charcoal">00</span>
+                        <span class="block font-sans text-[10px] uppercase tracking-widest text-stone-500 mt-0.5">Days</span>
+                    </div>
+                    <div class="bg-white border border-stone-200/90 rounded-xl py-2.5 px-1 shadow-2xs">
+                        <span id="cd-hours" class="block font-serif font-bold text-xl sm:text-2xl text-charcoal">00</span>
+                        <span class="block font-sans text-[10px] uppercase tracking-widest text-stone-500 mt-0.5">Hours</span>
+                    </div>
+                    <div class="bg-white border border-stone-200/90 rounded-xl py-2.5 px-1 shadow-2xs">
+                        <span id="cd-mins" class="block font-serif font-bold text-xl sm:text-2xl text-charcoal">00</span>
+                        <span class="block font-sans text-[10px] uppercase tracking-widest text-stone-500 mt-0.5">Mins</span>
+                    </div>
+                    <div class="bg-white border border-stone-200/90 rounded-xl py-2.5 px-1 shadow-2xs">
+                        <span id="cd-secs" class="block font-serif font-bold text-xl sm:text-2xl text-champagne">00</span>
+                        <span class="block font-sans text-[10px] uppercase tracking-widest text-stone-500 mt-0.5">Secs</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quranic Verse Section -->
+            <section class="relative z-10 mt-8 pt-6 border-t border-stone-200/80 text-center animate-fade-up delay-500">
+                <p dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-3xl text-charcoal leading-loose tracking-normal">
+                    وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                </p>
+                <blockquote class="font-serif text-sm sm:text-base text-stone-800 mt-2 italic">
+                    “And He Placed Between You Affection And Mercy.”
+                </blockquote>
+                <cite class="block not-italic font-serif font-semibold text-xs sm:text-sm text-stone-600 mt-1">
+                    — Qur’an 30:21
+                </cite>
+            </section>
+
+            <!-- Closing & Best Wishes -->
+            <footer class="relative z-10 mt-8 text-center animate-fade-up delay-500">
+                <div class="w-12 h-px bg-champagne/60 mx-auto mb-4"></div>
+                <p class="font-serif font-semibold text-sm sm:text-base text-charcoal">
+                    With Love &amp; Best Wishes
+                </p>
+                <p class="font-serif font-bold text-base sm:text-lg text-charcoal mt-0.5">
+                    Riha Ummer &amp; Family
+                </p>
+
+                <!-- Subtle Share Invitation Link Button -->
+                <div class="mt-6">
+                    <button id="shareBtn"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 text-xs font-sans text-stone-500 hover:text-charcoal transition-colors py-1.5 px-3 rounded-lg hover:bg-stone-200/50 cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        <span>Share Invitation Details</span>
+                    </button>
+                </div>
+            </footer>
+
         </div>
-        <div class="navbar-collapse collapse">
-          <form class="navbar-form navbar-right" role="form">
-            <div class="form-group">
-              <input type="text" placeholder="Email" class="form-control">
-            </div>
-            <div class="form-group">
-              <input type="password" placeholder="Password" class="form-control">
-            </div>
-            <button type="submit" class="btn btn-success">Sign in</button>
-          </form>
-        </div><!--/.navbar-collapse -->
-      </div>
+    </main>
+
+    <!-- Custom Toast Notification (Replaces alert) -->
+    <div id="toastNotification"
+         role="status"
+         aria-live="polite"
+         class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-charcoal text-white border border-stone-700 px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-sans flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <span class="w-2 h-2 rounded-full bg-champagne"></span>
+        <span id="toastMessage">Invitation details copied!</span>
     </div>
 
-    <!-- Main jumbotron for a primary marketing message or call to action -->
-    <div class="jumbotron">
-      <div class="container">
-        <h1>Hello, world!</h1>
-        <p>This is a template for a simple marketing or informational website. It includes a large callout called a jumbotron and three supporting pieces of content. Use it as a starting point to create something more unique.</p>
-        <p><a class="btn btn-primary btn-lg" role="button">Learn more &raquo;</a></p>
-      </div>
-    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Live Countdown Timer to January 3, 2027, 11:30 AM IST (+05:30)
+            const targetDate = new Date('2027-01-03T11:30:00+05:30').getTime();
 
-    <div class="container">
-      <!-- Example row of columns -->
-      <div class="row">
-        <div class="col-md-4">
-          <h2>Heading</h2>
-          <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui. </p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-        </div>
-        <div class="col-md-4">
-          <h2>Heading</h2>
-          <p>Donec id elit non mi porta gravida at eget metus. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Etiam porta sem malesuada magna mollis euismod. Donec sed odio dui. </p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-       </div>
-        <div class="col-md-4">
-          <h2>Heading</h2>
-          <p>Donec sed odio dui. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus.</p>
-          <p><a class="btn btn-default" href="#" role="button">View details &raquo;</a></p>
-        </div>
-      </div>
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+            const countdownGrid = document.getElementById('countdownGrid');
 
-      <hr>
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
 
-      <footer>
-        <p>&copy; Company 2014</p>
-      </footer>
-    </div> <!-- /container -->        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-        <script>window.jQuery || document.write('<script src="js/vendor/jquery-1.11.0.min.js"><\/script>')</script>
+                if (distance <= 0) {
+                    countdownGrid.innerHTML = `
+                        <div class="col-span-4 bg-parchment border border-champagne/40 rounded-xl py-3 px-4 font-serif font-semibold text-base text-charcoal">
+                            Alhamdulillah! The auspicious day has arrived.
+                        </div>
+                    `;
+                    return;
+                }
 
-        <script src="js/vendor/bootstrap.min.js"></script>
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        <script src="js/plugins.js"></script>
-        <script src="js/main.js"></script>
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minsEl.textContent = String(minutes).padStart(2, '0');
+                secsEl.textContent = String(seconds).padStart(2, '0');
+            }
 
-        <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
-        <script>
-            (function(b,o,i,l,e,r){b.GoogleAnalyticsObject=l;b[l]||(b[l]=
-            function(){(b[l].q=b[l].q||[]).push(arguments)});b[l].l=+new Date;
-            e=o.createElement(i);r=o.getElementsByTagName(i)[0];
-            e.src='//www.google-analytics.com/analytics.js';
-            r.parentNode.insertBefore(e,r)}(window,document,'script','ga'));
-            ga('create','UA-XXXXX-X');ga('send','pageview');
-        </script>
-    </body>
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 2. Toast Notification Helper
+            const toastEl = document.getElementById('toastNotification');
+            const toastMsgEl = document.getElementById('toastMessage');
+            let toastTimeout;
+
+            function showToast(message) {
+                toastMsgEl.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-2');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', 'translate-y-2');
+                }, 3200);
+            }
+
+            // 3. Calendar Dropdown & ICS File Generator
+            const calendarBtn = document.getElementById('calendarBtn');
+            const calendarMenu = document.getElementById('calendarMenu');
+            const downloadIcsBtn = document.getElementById('downloadIcsBtn');
+
+            calendarBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                calendarMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!calendarMenu.contains(e.target) && !calendarBtn.contains(e.target)) {
+                    calendarMenu.classList.add('hidden');
+                }
+            });
+
+            downloadIcsBtn.addEventListener('click', () => {
+                try {
+                    const icsContent = [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Nikah Invitation//Riza & Hijas//EN',
+                        'CALSCALE:GREGORIAN',
+                        'BEGIN:VEVENT',
+                        'SUMMARY:Nikah of Riza Ummer & Mohammed Hijas',
+                        'DTSTART:20270103T060000Z',
+                        'DTEND:20270103T090000Z',
+                        'LOCATION:Gameo Convention Centre\\, SH 39\\, Vavanoor\\, Kerala 679533',
+                        'DESCRIPTION:Mr. Ummer P.V & Mrs. Raseena Ummer cordially invite you to the Nikah of Riza Ummer & Mohammed Hijas at Gameo Convention Centre, Vavanoor.',
+                        'URL:https://www.google.com/maps/search/?api=1&query=Gameo+Convention+Centre+Vavanoor+Kerala+679533&query_place_id=ChIJ15AJPKbHpzsRi2NQ6AZPdv8',
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ].join('\r\n');
+
+                    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', 'Nikah-Riza-and-Hijas.ics');
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+
+                    calendarMenu.classList.add('hidden');
+                    showToast('Calendar invite (.ics) downloaded!');
+                } catch (err) {
+                    showToast('Could not download calendar file.');
+                }
+            });
+
+            // 4. Share / Copy Invitation Details
+            const shareBtn = document.getElementById('shareBtn');
+            shareBtn.addEventListener('click', async () => {
+                const inviteText = `Nikah Invitation: Riza Ummer & Mohammed Hijas\nDate: Sunday, January 3, 2027 @ 11:30 AM\nVenue: Gameo Convention Centre, Vavanoor\nLocation: https://www.google.com/maps/search/?api=1&query=Gameo+Convention+Centre+Vavanoor+Kerala+679533&query_place_id=ChIJ15AJPKbHpzsRi2NQ6AZPdv8`;
+
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'Nikah Invitation | Riza Ummer & Mohammed Hijas',
+                            text: inviteText
+                        });
+                        return;
+                    } catch (err) {
+                        // User cancelled or share failed; fallback to clipboard copy
+                    }
+                }
+
+                // Fallback copy using execCommand for iframe compatibility
+                const textArea = document.createElement('textarea');
+                textArea.value = inviteText;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Invitation & venue link copied to clipboard!');
+                } catch (err) {
+                    showToast('Unable to copy invitation text.');
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+    </script>
+</body>
 </html>
